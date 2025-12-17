@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Meta>
+    <title>Select God Hammer</title>
+    <id>Elin.SelectGodHammer</id>
+    <author>Quicee</author>
+    <loadPriority>100</loadPriority>
+    <version>0.23.247</version>
+    <tags>General,QoL,Cheat</tags>
+    <description>
+
+    </description>
+    <builtin>false</builtin>
+    <visibility>Public</visibility>
+</Meta>
