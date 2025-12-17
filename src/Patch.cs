@@ -1,4 +1,4 @@
-﻿using System;
+﻿
 using HarmonyLib;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,25 +22,50 @@ namespace SelectGodHammer
             // 元の挙動: 信仰ごとのセリフ再生
             __instance.Religion.Talk("shrine");
 
+            // 神像の情報を取得
             var owner = __instance.owner;
 
             // レベル計算 (TraitGodStatue._OnUse)
             var lv = ((owner.LV < 200) ? (owner.LV / 2) : (owner.LV % 50 * 2)) + 10;
-            var group = (id == "earth") ? "metal" : "leather";
+
+            // 対象グループの決定
+            var targetGroups = new List<string>();
+            if (Plugin.EnableGodLimit != null && !Plugin.EnableGodLimit.Value)
+            {
+                // EnableGodLimitがfalseの場合、すべての素材を候補とする
+                targetGroups.Add("metal");
+                targetGroups.Add("leather");
+            }
+            else
+            {
+                // EnableGodLimitがtrueの場合、神によって素材グループを分ける
+                targetGroups.Add((id == "earth") ? "metal" : "leather");
+            }
 
             // Tier計算 (MATERIAL.GetRandomMaterial)
-            // Clamp(lv / 15, 0, 4) がベースとなり、さらに +rnd(2)-rnd(2) のランダム幅があります。
-            var baseTier = Mathf.Clamp(Mathf.Clamp(lv / 15, 0, 4) + EClass.rnd(2) - EClass.rnd(2), 0, 4);
+            // ベースのTierを計算
+            var baseTier = Mathf.Clamp(lv / 15, 0, 4);
 
             // 候補素材のリストアップ
             var candidates = new List<SourceMaterial.Row>();
-            if (SourceMaterial.tierMap.TryGetValue(group, out var tierList))
+
+            foreach (var group in targetGroups)
             {
+                if (!SourceMaterial.tierMap.TryGetValue(group, out var tierList))
+                    continue;
+
                 if (Plugin.EnableTierLimit != null && !Plugin.EnableTierLimit.Value)
                 {
-                    foreach (var list in tierList.tiers)
+                    // EnableTierLimitがfalseの場合、全ティアが対象
+                    // ExcludeImpossibleTiersが真 (制限有効) の場合、Tier 5以上を除外
+                    bool excludeImpossible = Plugin.ExcludeImpossibleTiers == null || Plugin.ExcludeImpossibleTiers.Value;
+
+                    for (int i = 0; i < tierList.tiers.Length; i++)
                     {
-                        candidates.AddRange(list.list);
+                        if (!excludeImpossible || i < 5)
+                        {
+                            candidates.AddRange(tierList.tiers[i].list);
+                        }
                     }
                 }
                 else
@@ -63,7 +88,7 @@ namespace SelectGodHammer
                 }
             }
 
-            // 重複排除
+            // 重複排除とリスト化
             candidates = candidates.Distinct().ToList();
 
             // ソート (Tier順 -> 名前順)
@@ -81,11 +106,10 @@ namespace SelectGodHammer
                 return true;
 
             // 選択UIの表示
-            var minTier = candidates.Min(c => c.tier);
-            var maxTier = candidates.Max(c => c.tier);
-
+            var minTier = candidates.Min(row => row.tier);
+            var maxTier = candidates.Max(row => row.tier);
             EClass.ui.AddLayer<LayerList>()
-                .SetSize(400) // ティアとグループ表示するため
+                .SetSize(500) // ティアとグループ表示するため
                 .SetList2(
                     candidates,
                     (row) => $"{row.GetName()} (Tier: Lv.{row.tier})",
@@ -97,10 +121,11 @@ namespace SelectGodHammer
                         thing.noSell = true;
                         EClass.pc.Pick(thing);
                     },
-                    (SourceMaterial.Row m, ItemGeneral i) => { }
-                ).SetHeader($"Select God Hammer (Tier: Lv.{minTier} - Lv.{maxTier})");
+                    (_, _) => { }
+                ).SetHeader($"Select God Hammer (Group: {string.Join(",", targetGroups)} Tier: Lv.{minTier} - Lv.{maxTier})");
 
-            return false; // 元の処理をスキップ
+            // 元の処理をスキップ
+            return false;
         }
     }
 }
