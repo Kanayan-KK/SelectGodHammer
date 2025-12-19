@@ -41,11 +41,7 @@ namespace SelectGodHammer
                 // EnableGodLimitがtrueの場合、神によって素材グループを分ける
                 targetGroups.Add((id == "earth") ? "metal" : "leather");
             }
-
-            // Tier計算 (MATERIAL.GetRandomMaterial)
-            // ベースのTierを計算
-            var baseTier = Mathf.Clamp(lv / 15, 0, 4);
-
+            
             // 候補素材のリストアップ
             var candidates = new List<SourceMaterial.Row>();
 
@@ -54,22 +50,22 @@ namespace SelectGodHammer
                 if (!SourceMaterial.tierMap.TryGetValue(group, out var tierList))
                     continue;
 
-                if (Plugin.EnableTierLimit != null && !Plugin.EnableTierLimit.Value)
-                {
-                    // EnableTierLimitがfalseの場合、全ティアが対象
-                    // ExcludeImpossibleTiersが真 (制限有効) の場合、Tier 5以上を除外
-                    bool excludeImpossible = Plugin.ExcludeImpossibleTiers == null || Plugin.ExcludeImpossibleTiers.Value;
+                var tiers = tierList.tiers;
+                // EnableTierLimitがtrueの場合ティア５以上の候補を除外
+                if (Plugin.EnableTierLimit == null || Plugin.EnableTierLimit.Value)
+                    tiers = tiers.Where((_, index) => index < 5).ToArray();
 
-                    for (int i = 0; i < tierList.tiers.Length; i++)
-                    {
-                        if (!excludeImpossible || i < 5)
-                        {
-                            candidates.AddRange(tierList.tiers[i].list);
-                        }
-                    }
+                // EnableLevelLimitがfalseの場合baseTierの全ティアが候補
+                if (Plugin.EnableLevelLimit != null && !Plugin.EnableLevelLimit.Value)
+                {
+                    foreach (var tier in tiers)
+                        candidates.AddRange(tier.list);
                 }
                 else
                 {
+                    // ベースTierを計算 (MATERIAL.GetRandomMaterial)
+                    var baseTier = Mathf.Clamp(lv / 15, 0, 4);
+
                     // ランダムで選ばれる可能性のあるTier範囲(-1, 0, +1)を全て候補とする
                     var possibleTiers = new HashSet<int>
                     {
@@ -78,13 +74,9 @@ namespace SelectGodHammer
                         Mathf.Clamp(baseTier + 1, 0, 4)
                     };
 
-                    foreach (var t in possibleTiers)
-                    {
-                        if (t >= 0 && t < tierList.tiers.Length)
-                        {
-                            candidates.AddRange(tierList.tiers[t].list);
-                        }
-                    }
+                    foreach (var tierIndex in possibleTiers)
+                        if (tierIndex >= 0 && tierIndex < tiers.Length)
+                            candidates.AddRange(tiers[tierIndex].list);
                 }
             }
 
@@ -122,7 +114,7 @@ namespace SelectGodHammer
                         EClass.pc.Pick(thing);
                     },
                     (_, _) => { }
-                ).SetHeader($"Select God Hammer (Group: {string.Join(",", targetGroups)} Tier: Lv.{minTier} - Lv.{maxTier})");
+                ).SetHeader($"Select God Hammer (Group: {string.Join(",", targetGroups)})(Tier: Lv.{minTier} - Lv.{maxTier})");
 
             // 元の処理をスキップ
             return false;

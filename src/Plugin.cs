@@ -16,16 +16,16 @@ public static class ModInfo
 internal class Plugin : BaseUnityPlugin
 {
     internal static Plugin? Instance;
-    public static BepInEx.Configuration.ConfigEntry<bool>? EnableTierLimit;
+    public static BepInEx.Configuration.ConfigEntry<bool>? EnableLevelLimit;
     public static BepInEx.Configuration.ConfigEntry<bool>? EnableGodLimit;
-    public static BepInEx.Configuration.ConfigEntry<bool>? ExcludeImpossibleTiers;
+    public static BepInEx.Configuration.ConfigEntry<bool>? EnableTierLimit;
 
     private void Awake()
     {
         Instance = this;
-        EnableTierLimit = Config.Bind("General", "EnableTierLimit", true, "If true, limits the material choice based on the statue's level. If false, shows all materials of the group.");
-        EnableGodLimit = Config.Bind("General", "EnableGodLimit", true, "If true, limits materials based on the god (Earth=Metal, Element=Leather). If false, shows both Metal and Leather candidates.");
-        ExcludeImpossibleTiers = Config.Bind("General", "ExcludeImpossibleTiers", true, "If true, excludes materials with Tier 5 or higher (which are normally unobtainable) when TierLimit is disabled.");
+        EnableLevelLimit = Config.Bind("General", "Enable Level Limit", true, "Limits selectable Tiers based on statue level");
+        EnableGodLimit = Config.Bind("General", "Enable God Limit", true, "Limits material groups (Metal/Leather) based on the god");
+        EnableTierLimit = Config.Bind("General", "Enable Tier Limit", true, "Limits Tier 5+ materials which are normally unobtainable");
         Harmony.CreateAndPatchAll(Assembly.GetExecutingAssembly(), ModInfo.Guid);
     }
 

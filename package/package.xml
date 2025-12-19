@@ -1,13 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Meta>
     <title>Select God Hammer</title>
-    <id>Elin.SelectGodHammer</id>
+    <id>SelectGodHammer</id>
     <author>Quicee</author>
     <loadPriority>100</loadPriority>
-    <version>0.23.247</version>
+    <version>0.23.248</version>
     <tags>General,QoL,Cheat</tags>
     <description>
-
+        オパートス様とイツパルトル様の神像を使用した際に排出可能素材のリストから素材を選択できるようにします。
+        デフォルトのcfg設定では神像と神像レベル(ネフィア危険度)から取得可能な物のみをリストに表示します。（Elin本来の挙動に近い）
+        以下のcfg設定値を修正することで制限を解除することが可能です。
+        cfgファイルの修正には「[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3379819704]ModConfigGUI[/url]」の使用をおすすめします。
+        Enable Level Limit: 神像レベルによる選択可能Tierの制限
+        Enable God Limit: 神に応じた素材グループ（金属/革）の制限
+        Enable Tier Limit: 通常入手が不可能なTier5以上の素材を制限
+        [hr][/hr]
+        Allows you to select materials from the drop list when using the statues of Opatos or Itzpalt.
+        With default cfg settings, the list content changes based on the statue and its level (Danger Level), close to Elin's original behavior.
+        You can remove these limits by modifying the cfg settings.
+        We recommend using "[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3379819704]ModConfigGUI[/url]" to edit the cfg file.
+        Enable Level Limit: Limits selectable Tiers based on statue level
+        Enable God Limit: Limits material groups (Metal/Leather) based on the god
+        Enable Tier Limit: Limits Tier 5+ materials which are normally unobtainable
+        [hr][/hr]
+        允许你在使用欧帕托斯或伊兹帕鲁特的神像时，从掉落列表中选择素材。
+        默认的cfg设置下，列表内容会根据神像及其等级（地城危险度）变化（接近Elin原本的行为）。
+        你可以通过修改cfg设置来解除这些限制。
+        推荐使用 “[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3379819704]ModConfigGUI[/url]” 来修改cfg文件。
+        Enable Level Limit: 根据神像等级限制可选Tier
+        Enable God Limit: 根据神祗限制素材组（金属/皮革）
+        Enable Tier Limit: 限制通常无法获得的Tier 5+素材
+        [hr][/hr]
+        [url=https://github.com/Kanayan-KK/SelectGodHammer] SourceCode [/url]
     </description>
     <builtin>false</builtin>
     <visibility>Public</visibility>
