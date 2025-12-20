@@ -16,7 +16,7 @@
         Enable Tier Limit: 通常入手が不可能なTier5以上の素材を制限
         [hr][/hr]
         Allows you to select materials from the drop list when using the statues of Opatos or Itzpalt.
-        With default cfg settings, the list content changes based on the statue and its level (Danger Level), close to Elin's original behavior.
+        Default settings only show items available from the statue and statue level (Nefia danger level), mimicking vanilla Elin behavior.
         You can remove these limits by modifying the cfg settings.
         We recommend using "[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3379819704]ModConfigGUI[/url]" to edit the cfg file.
         Enable Level Limit: Limits selectable Tiers based on statue level
@@ -24,7 +24,7 @@
         Enable Tier Limit: Limits Tier 5+ materials which are normally unobtainable
         [hr][/hr]
         允许你在使用欧帕托斯或伊兹帕鲁特的神像时，从掉落列表中选择素材。
-        默认的cfg设置下，列表内容会根据神像及其等级（地城危险度）变化（接近Elin原本的行为）。
+        在默认的cfg设置下，列表仅显示可从神像和神像等级（奈非亚危险度）中获取的内容。（这更接近Elin原版的游戏行为）
         你可以通过修改cfg设置来解除这些限制。
         推荐使用 “[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3379819704]ModConfigGUI[/url]” 来修改cfg文件。
         Enable Level Limit: 根据神像等级限制可选Tier
