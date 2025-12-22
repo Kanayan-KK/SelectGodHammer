@@ -41,7 +41,7 @@ namespace SelectGodHammer
                 // EnableGodLimitがtrueの場合、神によって素材グループを分ける
                 targetGroups.Add((id == "earth") ? "metal" : "leather");
             }
-            
+
             // 候補素材のリストアップ
             var candidates = new List<SourceMaterial.Row>();
 
@@ -82,6 +82,13 @@ namespace SelectGodHammer
 
             // 重複排除とリスト化
             candidates = candidates.Distinct().ToList();
+
+            // 選択肢数の制限 (ChoiceCount > 0 の場合、ランダムに抽出)
+            if (Plugin.ChoiceCount != null && Plugin.ChoiceCount.Value > 0 && candidates.Count > Plugin.ChoiceCount.Value)
+            {
+                var rng = new System.Random();
+                candidates = candidates.OrderBy(x => rng.Next()).Take(Plugin.ChoiceCount.Value).ToList();
+            }
 
             // ソート (Tier順 -> 名前順)
             candidates.Sort((a, b) =>
